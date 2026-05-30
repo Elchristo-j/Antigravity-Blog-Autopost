@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>都市伝説：帰れない夜道 | Urban Legend: Midnight Road</title>
+    <!-- Premium Spooky Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=New+Tegomin&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Screen Glitch Effect overlay -->
+    <div class="glitch-overlay"></div>
+    <!-- Dark Vignette / Flashlight Overlay -->
+    <div id="flashlight-overlay" class="flashlight-active"></div>
+
+    <div class="game-wrapper" id="game-container">
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen active">
+            <div class="start-card glass animate-fade-in">
+                <div class="start-header">
+                    <span class="badge danger-badge">都市伝説サバイバル</span>
+                    <h1 class="glitch-text" data-text="帰れない夜道">帰れない夜道</h1>
+                    <p class="subtitle">Urban Legend: The Night Road of No Return</p>
+                </div>
+                <div class="start-body">
+                    <div class="character-intro">
+                        <div class="char-avatar creepy-glow">🚶</div>
+                        <div class="char-details">
+                            <h3>主人公: あなた</h3>
+                            <p>「残業が終わって時計を見ると深夜11:30。いつもの帰宅路を歩いているはずなのに、なぜか同じ交差点を何度もループしている……。そして、街灯の影から何かがこちらを見ている気がする……」</p>
+                        </div>
+                    </div>
+                    <div class="game-rules">
+                        <h4>生存の心得</h4>
+                        <ul>
+                            <li><strong>正気度 (SAN値)</strong>: 恐怖に直面すると減少します。0になると狂気に囚われゲームオーバーです。</li>
+                            <li><strong>懐中電灯 (🔋)</strong>: 暗闇で襲われるのを防ぎますが、点けている間は電池が減っていきます。</li>
+                            <li><strong>距離</strong>: 選択肢を誤るとループし、元の場所（または危険な場所）に引き戻されます。</li>
+                            <li><strong>※警告</strong>: ヘッドホン着用でのプレイを推奨します。不穏な音が再生されます。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="start-footer">
+                    <button id="btn-start" class="btn btn-primary btn-spooky">闇の中へ進む 👁️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="screen-game" class="screen">
+            <!-- HUD / Status Bar -->
+            <header class="hud glass">
+                <div class="hud-item" id="hud-sanity">
+                    <span class="hud-icon heart-pulse">❤️</span>
+                    <div class="hud-content">
+                        <span class="hud-label">正気度 (SAN値)</span>
+                        <div class="progress-bar">
+                            <div class="progress" id="bar-sanity" style="width: 100%"></div>
+                        </div>
+                        <span class="hud-sub-value" id="val-sanity">100/100</span>
+                    </div>
+                </div>
+                <div class="hud-item" id="hud-battery">
+                    <span class="hud-icon" id="battery-icon">🔋</span>
+                    <div class="hud-content">
+                        <span class="hud-label">懐中電灯バッテリー</span>
+                        <div class="progress-bar">
+                            <div class="progress" id="bar-battery" style="width: 100%"></div>
+                        </div>
+                        <span class="hud-sub-value" id="val-battery">100%</span>
+                    </div>
+                </div>
+                <div class="hud-item" id="hud-distance">
+                    <span class="hud-icon">👣</span>
+                    <div class="hud-content">
+                        <span class="hud-label">安全な場所までの距離</span>
+                        <span class="hud-value" id="val-distance">800m</span>
+                    </div>
+                </div>
+                <div class="hud-item" id="hud-flashlight-control">
+                    <span class="hud-icon">💡</span>
+                    <div class="hud-content">
+                        <span class="hud-label">懐中電灯スイッチ</span>
+                        <button id="btn-flashlight-toggle" class="btn-toggle">ON</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Stage / Event Card -->
+            <main class="game-stage">
+                <div class="event-card glass animate-slide-up">
+                    <div class="event-image-placeholder" id="event-image">
+                        <div class="location-badge" id="loc-badge">深夜の住宅街</div>
+                    </div>
+                    <div class="event-content">
+                        <h2 class="event-title" id="event-title">誰もいないはずの道</h2>
+                        <p class="event-text" id="event-text">
+                            街灯が薄暗く灯る、いつもの夜道。
+                            しかし、しんと静まり返っており、自分の足音だけが大きく響いています。
+                            何か嫌な予感がします……。
+                        </p>
+                    </div>
+                    <div class="choices-container" id="choices-container">
+                        <!-- Dynamic choices -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Ending Screen -->
+        <div id="screen-ending" class="screen">
+            <div class="ending-card glass animate-scale-up">
+                <div class="ending-header">
+                    <span class="badge danger-badge" id="ending-badge">怪異の結末</span>
+                    <h1 id="ending-title" class="glitch-text" data-text="惨劇">精神崩壊</h1>
+                    <p class="subtitle" id="ending-subtitle">Ending Name</p>
+                </div>
+                <div class="ending-body">
+                    <div class="ending-result-layout">
+                        <div class="ending-illustration" id="ending-illust">💀</div>
+                        <div class="ending-story-container">
+                            <p class="ending-text" id="ending-text">ここに不気味なエンディングストーリーが表示されます。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="score-board">
+                        <h3>📊 生存スコア</h3>
+                        <div class="score-grid">
+                            <div class="score-item">
+                                <span class="score-label">残った正気度</span>
+                                <span class="score-val" id="score-sanity">0%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">家までの最終距離</span>
+                                <span class="score-val" id="score-distance">500m</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">バッテリー残量</span>
+                                <span class="score-val" id="score-battery">40%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">恐怖耐性ランク</span>
+                                <span class="score-val" id="score-rank">D</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ending-footer">
+                    <button id="btn-restart" class="btn btn-primary btn-spooky">再び夜道を歩く 🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script files -->
+    <script src="game.js"></script>
+</body>
+</html>

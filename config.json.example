@@ -1,0 +1,21 @@
+{
+  "GEMINI_API_KEY": "YOUR_GEMINI_API_KEY_HERE",
+  "SITES": {
+    "trend_blog": {
+      "url": "https://your-trend-blog-url.com",
+      "username": "your-username",
+      "app_password": "your-app-password",
+      "type": "trend",
+      "style": "informative",
+      "category_name": "芸能・エンタメ"
+    },
+    "aircon_blog": {
+      "url": "https://your-aircon-blog-url.com",
+      "username": "your-username",
+      "app_password": "your-app-password",
+      "type": "niche_aircon",
+      "style": "professional_guide",
+      "category_name": "エアコン"
+    }
+  }
+}

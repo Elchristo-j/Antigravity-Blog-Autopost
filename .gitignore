@@ -1,0 +1,9 @@
+# Local configuration (contains credentials)
+config.json
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS generated files
+.DS_Store
